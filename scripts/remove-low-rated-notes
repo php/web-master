@@ -30,6 +30,11 @@ foreach ($result as $row) {
     $count++;
 }
 
+if ($count === 0) {
+    echo "No notes found with a rating less than " . RATING_THRESHOLD . " and older than " . AGE_THRESHOLD . ".\n";
+    exit(0);
+}
+
 $body = "Following were the {$count} notes with a rating less than " . RATING_THRESHOLD . " and\nare older than " . AGE_THRESHOLD. ".\n\n"
       . sprintf("These notes represented %.1f%% of the %d total user notes,\nand have now been removed.\n\n", ($count / $total) * 100, $total)
       . $table;
